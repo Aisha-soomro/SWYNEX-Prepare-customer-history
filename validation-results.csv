@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,160 rows accepted and written; 0 errors,160 rows written; 0 errors,PASS,test-log.txt [T01]
+T02,Missing or empty input (synthetic),"Blank value reported, not filled; empty file rejected",['line 2: missing monthly_charge']; empty file rejected: Empty file or wrong header: None,PASS,test-log.txt [T02]
+T03,Constraint violation (synthetic),"3 errors: tickets, contract, churn","3 errors: [""line 2: tickets must be a non-negative integer, got '-1'"", ""line 2: unknown contract 'Weekly'"", ""line 2: churn must be 0 or 1, got '2'""]",PASS,test-log.txt [T03]
+T04,Split leakage check,No customer_id in both splits; 120 train + 40 test,overlap=0; train=120; test=40,PASS,test-log.txt [T04]
+T05,Encoder fitted on train only (synthetic),A category absent from train creates no new column,"categories=['Monthly', 'Quarterly']; columns=['contract_Monthly', 'contract_Quarterly']",PASS,test-log.txt [T05]

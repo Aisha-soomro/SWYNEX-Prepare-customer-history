@@ -1,0 +1,15 @@
+[T01] PASS | Normal input
+  expected: 160 rows accepted and written; 0 errors
+  observed: 160 rows written; 0 errors
+[T02] PASS | Missing or empty input (synthetic)
+  expected: Blank value reported, not filled; empty file rejected
+  observed: ['line 2: missing monthly_charge']; empty file rejected: Empty file or wrong header: None
+[T03] PASS | Constraint violation (synthetic)
+  expected: 3 errors: tickets, contract, churn
+  observed: 3 errors: ["line 2: tickets must be a non-negative integer, got '-1'", "line 2: unknown contract 'Weekly'", "line 2: churn must be 0 or 1, got '2'"]
+[T04] PASS | Split leakage check
+  expected: No customer_id in both splits; 120 train + 40 test
+  observed: overlap=0; train=120; test=40
+[T05] PASS | Encoder fitted on train only (synthetic)
+  expected: A category absent from train creates no new column
+  observed: categories=['Monthly', 'Quarterly']; columns=['contract_Monthly', 'contract_Quarterly']
